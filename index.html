@@ -1,67 +1,983 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <title>TAPECO PROPERTY INVESTMENTS LTD</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    :root {
+      --bg: #f5f7fb;
+      --bg-alt: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-strong: rgba(37, 99, 235, 0.16);
+      --border: #e5e7eb;
+      --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    body.dark-mode {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-strong: rgba(59, 130, 246, 0.3);
+      --border: #1e293b;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --nav-bg: rgba(2, 6, 23, 0.92);
+    }
+
+    * {
       margin: 0;
       padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+      box-sizing: border-box;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, var(--accent-strong), transparent 60%),
+                  radial-gradient(circle at bottom right, #10b98122, transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
     header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
     }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5f0ff, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .mode-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      background: var(--bg-alt);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .mode-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+      background: var(--accent-soft);
+    }
+
+    /* LAYOUT */
+
+    main {
+      margin-top: 72px;
+    }
+
     section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+      padding: 4.5rem 1.5rem;
     }
-    h1, h2 {
-      color: #003366;
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 45px rgba(37, 99, 235, 0.75);
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    /* HERO */
+
+    #home {
+      padding-top: 4.5rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.1vw + 1.5rem, 3.2rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-highlights div {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-highlights span.icon {
+      font-size: 1.1rem;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 260px;
+    }
+
+    .hero-image-main {
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transform-origin: center;
+      animation: floatMain 9s ease-in-out infinite;
+    }
+
+    .hero-image-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card {
+      position: absolute;
+      bottom: 8%;
+      left: -4%;
+      background: var(--bg-alt);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      min-width: 200px;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.78rem;
+      animation: floatCard 7s ease-in-out infinite;
+    }
+
+    .hero-card strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-card span.tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .hero-indicator {
+      position: absolute;
+      top: 6%;
+      right: -6%;
+      padding: 0.9rem 1.3rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ecfdf3;
+      font-size: 0.8rem;
+      box-shadow: 0 22px 45px rgba(22, 163, 74, 0.8);
+      animation: floatCard 8s ease-in-out infinite 0.6s;
+    }
+
+    .hero-indicator strong {
+      font-size: 1.1rem;
+    }
+
+    @keyframes floatMain {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* SERVICES */
+
+    #services {
+      background: radial-gradient(circle at top, var(--accent-soft), transparent 60%);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .service-card {
+      background: var(--bg-alt);
+      border-radius: 20px;
+      padding: 1.4rem 1.3rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* APPROACH */
+
+    #approach {
+      background: var(--bg-alt);
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .approach-steps {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .step h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .approach-media {
+      position: relative;
+    }
+
+    .approach-image-main {
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .approach-image-main.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .approach-note {
+      position: absolute;
+      inset: auto 4% -8% auto;
+      max-width: 220px;
+      border-radius: 16px;
+      padding: 0.8rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* CONTACT */
+
+    #contact {
+      background: radial-gradient(circle at top, var(--accent-soft), transparent 60%),
+                  radial-gradient(circle at bottom, #10b98122, transparent 65%);
+    }
+
+    .contact-card {
+      background: var(--bg-alt);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 2rem 1.7rem;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-info p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem 1.6rem;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-form label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.02);
+      color: inherit;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .contact-form small {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     footer {
-      background-color: #003366;
-      color: white;
+      padding: 1.7rem 1.4rem 2.2rem;
       text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* GENERIC FADE-IN */
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .hero,
+      .approach-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .hero-indicator {
+        right: 2%;
+      }
+
+      .hero-card {
+        left: 4%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-top: 0.25rem;
+      }
+
+      section {
+        padding: 3.4rem 1.1rem;
+      }
+
+      #home {
+        padding-top: 3.8rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .contact-card {
+        padding: 1.5rem 1.2rem 1.8rem;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">TP</div>
+        <div class="brand-text">
+          <span>TAPECO PROPERTY</span>
+          <span>Investments &amp; advisory services</span>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="modeToggle" type="button">
+        <span id="modeIcon">☀️</span>
+        <span id="modeLabel">Day mode</span>
+      </button>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <main>
+    <!-- HERO -->
+    <section id="home">
+      <div class="container hero">
+        <div class="hero-text fade-in">
+          <div class="badge">
+            <span>🏙️</span>
+            <span>Cyprus-based property &amp; investment services</span>
+          </div>
+          <h1 class="hero-title">Structured investments for long-term, sustainable growth.</h1>
+          <p>
+            TAPECO PROPERTY INVESTMENTS LTD provides tailored investment and property advisory services
+            from the heart of Nicosia, Cyprus. We help private and corporate clients grow and protect
+            their capital through disciplined strategies and transparent communication.
+          </p>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
-    </div>
-  </section>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">
+              Schedule a call
+              <span>↗</span>
+            </a>
+            <a href="#services" class="btn btn-outline">
+              View investment services
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <span class="icon">📈</span>
+              <span>Focus on resilient income &amp; capital appreciation</span>
+            </div>
+            <div>
+              <span class="icon">🤝</span>
+              <span>Client-centric, independent investment guidance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-main fade-in">
+            <img src="https://static.vecteezy.com/system/resources/previews/022/029/701/non_2x/businessman-holding-a-stack-of-coins-high-return-investment-profit-growth-money-and-investment-strategy-business-investment-analysis-financial-success-development-of-increased-revenues-of-the-business-free-photo.jpg"
+                 alt="Businessman holding stack of coins representing investment growth" />
+          </div>
+          <div class="hero-card">
+            <span class="tag">Property &amp; capital markets</span>
+            <strong>Balanced risk, real assets.</strong>
+            <span>Strategies aligned with your horizon and tolerance for volatility.</span>
+          </div>
+          <div class="hero-indicator">
+            <div>Client retention</div>
+            <strong>92%+</strong>
+            <div style="font-size:0.72rem;">Built on trust &amp; consistent reporting.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Investment services</h2>
+        <p class="section-subtitle">
+          We provide end-to-end support across property and capital investments, from strategy design
+          to ongoing monitoring, so you can focus on your core activities.
+        </p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🏢</div>
+            <h3>Property Investment Advisory</h3>
+            <p>
+              Identification and analysis of income-producing properties in Cyprus and selected European
+              markets, including rental yield, location risk and long-term value drivers.
+            </p>
+            <div class="tagline">From initial screening to due diligence &amp; closing support.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Portfolio Structuring &amp; Review</h3>
+            <p>
+              Construction of diversified portfolios that combine real estate with complementary asset
+              classes, aligned with your return objectives and liquidity needs.
+            </p>
+            <div class="tagline">Clear risk budgets and scenario-based planning.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📉</div>
+            <h3>Risk &amp; Performance Monitoring</h3>
+            <p>
+              Ongoing tracking of portfolio performance, cash flows and risk metrics with regular
+              reporting so you always know how your capital is working for you.
+            </p>
+            <div class="tagline">Transparent metrics, no hidden complexity.</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🌍</div>
+            <h3>Cross-border Investor Support</h3>
+            <p>
+              Assistance for international investors seeking exposure to Cypriot property markets,
+              including coordination with local legal and tax specialists.
+            </p>
+            <div class="tagline">Local insight with an international perspective.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section id="approach">
+      <div class="container approach-grid">
+        <div>
+          <h2 class="section-title">A disciplined, research-driven approach</h2>
+          <p class="section-subtitle">
+            Every investment decision is supported by data, local knowledge and clearly documented
+            assumptions. Our process is designed to be transparent and repeatable.
+          </p>
+
+          <div class="approach-steps">
+            <div class="step">
+              <div class="step-number">01</div>
+              <div>
+                <h3>Understanding your objectives</h3>
+                <p>
+                  We begin with your goals: income, capital growth, diversification or capital
+                  preservation, and define time horizons and risk tolerance.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">02</div>
+              <div>
+                <h3>Market &amp; asset screening</h3>
+                <p>
+                  Using macro and micro-level research, we shortlist assets that fit your profile,
+                  focusing on strong fundamentals and sustainable demand.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">03</div>
+              <div>
+                <h3>Implementation &amp; monitoring</h3>
+                <p>
+                  Once agreed, we support the implementation and provide periodic reviews so your
+                  strategy adapts as markets and your circumstances evolve.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-media">
+          <div class="approach-image-main">
+            <img src="https://avatars.mds.yandex.net/i?id=6e33b52d074b19acc891a6018d16549b504e8410-8277774-images-thumbs&n=13"
+                 alt="Modern investment office with skyline view" />
+          </div>
+          <div class="approach-note">
+            <strong>TAPECO PROPERTY INVESTMENTS LTD</strong>
+            <p style="margin-top:0.3rem; font-size:0.78rem; color:var(--muted);">
+              Based in labs tower, Nicosia, we combine local presence with international standards
+              of governance and reporting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact &amp; enquiries</h2>
+        <p class="section-subtitle">
+          If you would like to discuss an investment opportunity or explore how we can support your
+          portfolio, please reach out using the details below or send us a message.
+        </p>
+
+        <div class="contact-card fade-in">
+          <div class="contact-info">
+            <h3 style="margin-bottom:0.4rem;">TAPECO PROPERTY INVESTMENTS LTD</h3>
+            <p>
+              Independent investment services company with a focus on property-backed and
+              income-generating strategies.
+            </p>
+
+            <div class="contact-grid">
+              <div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:support@yolento.shop">support@yolento.shop</a>
+              </div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <a href="tel:+12678128011">+1 267 812 8011</a>
+              </div>
+              <div>
+                <div class="contact-label">Address</div>
+                <div>
+                  Φώτη Πίττα, 4, LABS TOWER<br />
+                  Τρυπιώτης, 1065, Λευκωσία<br />
+                  Cyprus
+                </div>
+              </div>
+            </div>
+
+            <p>
+              We are available on business days for scheduled calls and on-site meetings in Nicosia.
+            </p>
+          </div>
+
+          <form class="contact-form"
+                onsubmit="event.preventDefault(); alert('Thank you – your message has been recorded for demo purposes.');">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="topic">Topic</label>
+              <input id="topic" type="text" placeholder="Investment enquiry, partnership, etc." />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" rows="4"
+                        placeholder="Tell us about your investment needs or project..."></textarea>
+            </div>
+            <button class="btn" type="submit">
+              Send message
+            </button>
+            <small>We aim to respond within one business day.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    © <span id="year"></span> TAPECO PROPERTY INVESTMENTS LTD · All rights reserved.
   </footer>
+
+  <script>
+    // Dark / light mode
+    const modeToggle = document.getElementById("modeToggle");
+    const modeLabel = document.getElementById("modeLabel");
+    const modeIcon = document.getElementById("modeIcon");
+
+    function updateMode() {
+      if (document.body.classList.contains("dark-mode")) {
+        modeLabel.textContent = "Night mode";
+        modeIcon.textContent = "🌙";
+      } else {
+        modeLabel.textContent = "Day mode";
+        modeIcon.textContent = "☀️";
+      }
+    }
+
+    modeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      updateMode();
+    });
+
+    updateMode();
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // IntersectionObserver for fade-in elements
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    document
+      .querySelectorAll(".fade-in, .service-card, .approach-image-main")
+      .forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
